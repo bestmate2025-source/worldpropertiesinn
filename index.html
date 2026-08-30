@@ -1162,6 +1162,28 @@
       .auth-trigger{padding:.4rem .7rem;font-size:.72rem}
     }
 
+    /* ===== FAST PROPERTY SEARCH + AI ASSISTANT ===== */
+    .listing-tools{display:flex;gap:.55rem;align-items:center;justify-content:flex-end;margin:-.2rem 0 .65rem;flex-wrap:wrap}
+    .company-search{flex:1 1 300px;max-width:430px;padding:.58rem .8rem;border:1px solid #5d4929;border-radius:9px;background:#14120e;color:#f4e6c9;outline:none;font-size:.78rem}
+    .company-search:focus{border-color:#d7ad58;box-shadow:0 0 0 3px rgba(215,173,88,.08)}
+    .listing-count{color:#9f8b66;font-size:.68rem}
+    .property-company{display:inline-flex;align-items:center;gap:.28rem;color:#e6c77f;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.45px;margin-bottom:.22rem}
+    .property-company::before{content:'🏢';font-size:.65rem}
+    .property-card .card-img{background:#17140f;object-fit:cover}
+    .property-card .card-img[loading]{content-visibility:auto}
+    .ai-fab{position:fixed;right:22px;bottom:22px;z-index:4900;border:1px solid #e7bd68;background:linear-gradient(135deg,#d8a143,#9b6b2a);color:#1c170e;border-radius:999px;padding:.72rem 1rem;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.35);cursor:pointer}
+    .ai-panel{display:none;position:fixed;right:22px;bottom:82px;width:min(390px,calc(100vw - 30px));height:min(560px,calc(100vh - 120px));z-index:4900;background:#1b1812;border:1px solid #9c773d;border-radius:18px;box-shadow:0 25px 70px rgba(0,0,0,.55);overflow:hidden}
+    .ai-panel.show{display:flex;flex-direction:column}
+    .ai-head{display:flex;align-items:center;justify-content:space-between;padding:.8rem .9rem;background:#241f16;border-bottom:1px solid #4e3c24}
+    .ai-head strong{color:#f5ddb0;font-size:.82rem}.ai-head span{color:#9d8a66;font-size:.62rem;display:block;margin-top:2px}
+    .ai-close{border:0;background:none;color:#cdb889;font-size:1.2rem;cursor:pointer}
+    .ai-messages{flex:1;overflow:auto;padding:.8rem;display:flex;flex-direction:column;gap:.55rem}
+    .ai-msg{max-width:88%;padding:.58rem .68rem;border-radius:12px;font-size:.73rem;line-height:1.45;white-space:pre-wrap}
+    .ai-msg.bot{background:#282116;color:#ead8b7;align-self:flex-start}.ai-msg.user{background:#8e672f;color:#fff5df;align-self:flex-end}
+    .ai-suggestions{display:flex;gap:.35rem;overflow:auto;padding:0 .7rem .55rem}.ai-suggestions button{white-space:nowrap;border:1px solid #5c4728;background:#17140f;color:#cdb889;border-radius:999px;padding:.35rem .55rem;font-size:.62rem;cursor:pointer}
+    .ai-input-row{display:flex;gap:.4rem;padding:.65rem;border-top:1px solid #4e3c24;background:#15120e}.ai-input-row input{flex:1;min-width:0;border:1px solid #5c4728;border-radius:10px;background:#0f0e0a;color:#eee3cf;padding:.62rem .7rem;font-size:.72rem;outline:none}.ai-input-row button{border:0;border-radius:10px;background:#d4a044;color:#21190e;font-weight:800;padding:0 .8rem;cursor:pointer}
+    @media(max-width:480px){.ai-fab{right:12px;bottom:12px}.ai-panel{right:10px;bottom:70px}.listing-tools{justify-content:stretch}.company-search{max-width:none}}
+
     /* ===== FINAL COMPACT LAYOUT ===== */
     .barcodes-section { margin: 1.1rem 0 !important; }
     .barcodes-header h2 { font-size: 1rem !important; margin-bottom: .45rem; }
@@ -1243,7 +1265,11 @@
   </div>
 
   <!-- PROPERTY GRID -->
-  <div class="property-grid" id="propertyGrid"></div>
+  <div class="listing-tools">
+  <input id="companySearch" class="company-search" type="search" placeholder="🔎 Search company or property..." oninput="filterProperties(this.value)">
+  <span id="listingCount" class="listing-count"></span>
+</div>
+<div class="property-grid" id="propertyGrid"></div>
 
   <!-- EXTRA PANEL -->
   <div class="extra-images-panel" id="extraPanel">
@@ -1321,6 +1347,24 @@
   <div class="copyright">© 2025 SoftSolution ChepTech </div>
 </footer>
 
+<!-- ================= AI PROPERTY ASSISTANT ================= -->
+<button class="ai-fab" id="aiFab" onclick="toggleAI()">✨ AI Assistant</button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <div><strong>✨ Property AI Assistant</strong><span>Ask about properties, companies, locations or buying/renting.</span></div>
+    <button class="ai-close" onclick="toggleAI()">&times;</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot">Hello! 👋 I can help you find a property or company listing. What are you looking for?</div>
+  </div>
+  <div class="ai-suggestions">
+    <button onclick="askAISuggestion('Show me all companies')">Companies</button>
+    <button onclick="askAISuggestion('Show me properties in Ajman')">Ajman</button>
+    <button onclick="askAISuggestion('What properties are available?')">Available properties</button>
+  </div>
+  <div class="ai-input-row"><input id="aiInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendAIMessage()"><button onclick="sendAIMessage()">Send</button></div>
+</div>
+
 <!-- ================= FIREBASE LOGIN / REGISTRATION ================= -->
 <div class="auth-overlay" id="authOverlay">
   <div class="auth-box">
@@ -1344,7 +1388,7 @@
     </form>
 
     <form class="auth-form" id="registerForm" onsubmit="registerUser(event)">
-      <div class="auth-field"><label>Company Name</label><input id="registerName" type="text" placeholder="Your full name" autocomplete="name" required></div>
+      <div class="auth-field"><label>Company Name</label><input id="registerName" type="text" placeholder="Your company name" autocomplete="organization" required></div>
       <div class="auth-field"><label>Cell / Mobile Number</label><input id="registerCell" type="tel" placeholder="+971 50 123 4567" autocomplete="tel" required></div>
       <div class="auth-field"><label>Email</label><input id="registerEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
       <div class="auth-field"><label>Password</label><input id="registerPassword" type="password" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required></div>
@@ -1353,7 +1397,7 @@
       <div class="auth-message" id="registerMessage"></div>
       <div class="auth-switch">Already registered? <a onclick="switchAuth('login')">Login</a></div>
     </form>
-    <div class="auth-note">Your account uses Firebase Authentication. Name and cell number are saved to Firebase Firestore.</div>
+    <div class="auth-note">Your account uses Firebase Authentication. Company name and cell number are saved to Firebase Firestore.</div>
   </div>
 </div>
 
@@ -1375,6 +1419,13 @@
     <h2>🏢 Add New Property</h2>
     <form id="propertyForm" onsubmit="addProperty(event)">
       
+      <!-- Company Name -->
+      <div class="form-group">
+        <label>Company Name *</label>
+        <input type="text" id="propCompany" placeholder="Your company name" required>
+        <div class="form-hint" id="companyHint">Your company name is taken automatically from your logged-in account.</div>
+      </div>
+
       <!-- Property Name -->
       <div class="form-group">
         <label>Property Name *</label>
@@ -1476,18 +1527,23 @@
   // Firebase Console -> Project settings -> Your apps -> Web app
   // ============================================================
   const firebaseConfig = {
-    apiKey: 'AIzaSyALiXhO2BnR6n9bjNIgnjZag2c1kvEgUMo',
-    authDomain: 'world-property-inn.firebaseapp.com',
-    projectId: 'world-property-inn',
-    storageBucket: 'world-property-inn.firebasestorage.app',
-    messagingSenderId: '917063545410',
-    appId: '1:917063545410:web:06f2aa41da01f47cceb3db',
-    measurementId: 'G-6JD5BQBYXC'
+    apiKey: 'YOUR_FIREBASE_API_KEY',
+    authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
+    projectId: 'YOUR_PROJECT_ID',
+    storageBucket: 'YOUR_PROJECT_ID.firebasestorage.app',
+    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
+    appId: 'YOUR_FIREBASE_APP_ID'
   };
 
   let firebaseReady = false;
   let firebaseAuth = null;
   let firebaseDb = null;
+  let currentCompanyName = '';
+  let currentCompanyKey = '';
+
+  function normalizeCompanyKey(name) {
+    return String(name || '').trim().toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  }
 
   try {
     if (!firebase.apps.length && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('YOUR_') && firebaseConfig.projectId && !firebaseConfig.projectId.startsWith('YOUR_')) {
@@ -1554,7 +1610,7 @@
   async function registerUser(event) {
     event.preventDefault();
     if (!firebaseReady) { authMessage('registerMessage','Please connect your Firebase project first.'); return; }
-    const name=document.getElementById('registerName').value.trim();
+    const companyName=document.getElementById('registerName').value.trim();
     const cell=document.getElementById('registerCell').value.trim();
     const email=document.getElementById('registerEmail').value.trim();
     const password=document.getElementById('registerPassword').value;
@@ -1563,10 +1619,12 @@
     const btn=document.getElementById('registerSubmit'); btn.disabled=true; btn.textContent='CREATING...';
     try {
       const cred=await firebaseAuth.createUserWithEmailAndPassword(email,password);
-      await cred.user.updateProfile({displayName:name});
+      await cred.user.updateProfile({displayName:companyName});
       await firebaseDb.collection('users').doc(cred.user.uid).set({
         uid:cred.user.uid,
-        name:name,
+        companyName:companyName,
+        companyKey:normalizeCompanyKey(companyName),
+        name:companyName,
         cell:cell,
         email:email,
         createdAt:firebase.firestore.FieldValue.serverTimestamp()
@@ -1585,22 +1643,45 @@
     try { await firebaseAuth.signOut(); showToast('✅ Logged out successfully'); }
     catch(error) { showToast('❌ Logout failed'); }
   }
-  function updateAuthUI(user) {
+  async function updateAuthUI(user) {
     const loginBtn=document.getElementById('loginBtn');
     const userBox=document.getElementById('authUserBox');
     const email=document.getElementById('authUserEmail');
     const addBtn=document.getElementById('addPropertyBtn');
+    const companyInput=document.getElementById('propCompany');
+    const companyHint=document.getElementById('companyHint');
     if (user) {
       loginBtn.style.display='none';
       userBox.classList.add('show');
-      email.textContent=user.email || user.displayName || 'Account';
-      // Only authenticated users can see/use Add Property.
+      email.textContent=user.email || 'Account';
       if (addBtn) addBtn.style.display='inline-flex';
+      currentCompanyName = '';
+      currentCompanyKey = '';
+      try {
+        const snap = await firebaseDb.collection('users').doc(user.uid).get();
+        const data = snap.exists ? snap.data() : {};
+        currentCompanyName = String(data.companyName || data.company || '').trim();
+        currentCompanyKey = String(data.companyKey || normalizeCompanyKey(currentCompanyName)).trim();
+      } catch(e) {
+        console.warn('Could not load company profile:', e);
+      }
+      if (companyInput) {
+        companyInput.value = currentCompanyName;
+        companyInput.readOnly = !!currentCompanyName;
+        companyInput.style.opacity = currentCompanyName ? '0.75' : '1';
+      }
+      if (companyHint) companyHint.textContent = currentCompanyName
+        ? `Linked to your account: ${currentCompanyName}`
+        : 'Company name is missing from this account. Enter it once and it will be saved to your account.';
     } else {
       loginBtn.style.display='inline-block';
       userBox.classList.remove('show');
       email.textContent='';
       if (addBtn) addBtn.style.display='none';
+      currentCompanyName = '';
+      currentCompanyKey = '';
+      if (companyInput) { companyInput.value=''; companyInput.readOnly=false; companyInput.style.opacity='1'; }
+      if (companyHint) companyHint.textContent='Login with your company account; the company name will be added automatically to your listings.';
     }
   }
   document.getElementById('authOverlay').addEventListener('click',function(e){ if(e.target===this) closeAuth(); });
@@ -1627,6 +1708,7 @@
   // ============================================================
   const defaultProperties = [
     {
+      company: "WORLD PROPERTY INN L.L.C",
       name: "Horizon Tower",
       location: "Al Rashidiya 1, Ajman",
       whatsapp: "971543612414",
@@ -1638,6 +1720,7 @@
       ]
     },
     {
+      company: "WORLD PROPERTY INN L.L.C",
       name: "Gulfa Towers",
       location: "Sheikh Khalifa Bin Zayed St, Ajman",
       whatsapp: "971543612414",
@@ -1649,6 +1732,7 @@
       ]
     },
     {
+      company: "WORLD PROPERTY INN L.L.C",
       name: "City Tower",
       location: "3 Al Nuaimia, Ajman",
       whatsapp: "971543612414",
@@ -1766,50 +1850,83 @@
   // PROPERTY MANAGEMENT
   // ============================================================
   async function loadProperties() {
-    if (firebaseReady && firebaseDb) {
-      try {
-        const snap = await firebaseDb.collection('properties').get();
-        const cloudProperties = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        properties = cloudProperties.length ? cloudProperties : [...defaultProperties];
-        renderProperties();
-        return;
-      } catch (e) { console.error('Firestore property load error:', e); }
-    }
+    // Render immediately from local/default data so the page never waits for Firebase.
     const saved = localStorage.getItem('alfarooq_properties');
     if (saved) {
       try { properties = JSON.parse(saved); } catch(e) { properties = [...defaultProperties]; }
-    } else { properties = [...defaultProperties]; }
+    } else {
+      properties = [...defaultProperties];
+    }
     renderProperties();
+
+    // Cloud data loads in the background. A short timeout prevents a slow
+    // Firestore connection from blocking the homepage.
+    if (firebaseReady && firebaseDb) {
+      try {
+        const cloudPromise = firebaseDb.collection('properties').get();
+        const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore timeout')), 7000));
+        const snap = await Promise.race([cloudPromise, timeout]);
+        const cloudProperties = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        if (cloudProperties.length) {
+          properties = cloudProperties;
+          savePropertiesLocal();
+          renderProperties();
+        }
+      } catch (e) {
+        console.warn('Firestore background load:', e.message || e);
+      }
+    }
   }
 
   function savePropertiesLocal() {
     localStorage.setItem('alfarooq_properties', JSON.stringify(properties));
   }
 
-  function renderProperties() {
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  }
+
+  function filterProperties(query='') {
+    const q = query.trim().toLowerCase();
+    const filtered = !q ? properties : properties.filter(p =>
+      [p.company, p.name, p.location].some(v => String(v || '').toLowerCase().includes(q))
+    );
+    renderProperties(filtered);
+  }
+
+  function renderProperties(list = properties) {
     const grid = document.getElementById('propertyGrid');
     if (!grid) return;
+    const count = document.getElementById('listingCount');
+    if (count) count.textContent = `${list.length} listing${list.length === 1 ? '' : 's'}`;
     grid.innerHTML = '';
-    properties.forEach((prop, index) => {
+
+    const fragment = document.createDocumentFragment();
+    list.forEach((prop, index) => {
       const card = document.createElement('div');
       card.className = 'property-card';
       const galleryImages = prop.gallery && prop.gallery.length > 0 ? prop.gallery : [prop.image];
-      const galleryStr = galleryImages.map(img => `'${img}'`).join(',');
+      const safeGallery = JSON.stringify(galleryImages).replace(/</g, '\\u003c');
       const whatsappNumber = prop.whatsapp || '971543612414';
+      const company = prop.company || 'WORLD PROPERTY INN L.L.C';
+      const imageUrl = prop.image || 'https://i.ibb.co/7d56JBqz/G1-J.jpg';
       card.innerHTML = `
-        <a class="whatsapp-overlay" href="https://wa.me/${whatsappNumber}?text=Hello%2C%20interested%20in%20${encodeURIComponent(prop.name)}" target="_blank">
+        <a class="whatsapp-overlay" href="https://wa.me/${encodeURIComponent(whatsappNumber)}?text=Hello%2C%20interested%20in%20${encodeURIComponent(prop.name || 'this property')}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.33 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01z"/><path d="M16.8 13.8c-.26-.13-1.53-.75-1.77-.84-.24-.09-.41-.13-.58.13-.17.26-.67.84-.82 1.01-.15.17-.3.19-.56.06-.26-.13-1.11-.41-2.11-1.3-.78-.7-1.31-1.56-1.46-1.82-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.17.04-.32-.02-.45-.06-.13-.58-1.4-.8-1.92-.21-.51-.42-.44-.58-.45h-.5c-.17 0-.45.06-.68.32-.23.26-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.73.6.24 1.07.38 1.44.49.6.18 1.15.15 1.58.09.48-.06 1.53-.62 1.75-1.22.22-.6.22-1.11.15-1.22-.07-.1-.24-.15-.5-.27z"/></svg> WA
         </a>
-        <img class="card-img" src="${prop.image}" alt="${prop.name}" onerror="this.src='https://picsum.photos/seed/${index}/400/300'">
+        <img class="card-img" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(prop.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ibb.co/7d56JBqz/G1-J.jpg'">
         <div class="card-content">
-          <h3>${prop.name}</h3>
-          <div class="address">${prop.location}</div>
-          <button class="view-btn" onclick="openGallery([${galleryStr}])">▷ view gallery</button>
+          <div class="property-company">${escapeHtml(company)}</div>
+          <h3>${escapeHtml(prop.name)}</h3>
+          <div class="address">${escapeHtml(prop.location)}</div>
+          <button class="view-btn" onclick='openGallery(${safeGallery})'>▷ view gallery</button>
         </div>
       `;
-      grid.appendChild(card);
+      fragment.appendChild(card);
     });
+    grid.appendChild(fragment);
   }
+
 
   // ============================================================
   // ADD PROPERTY MODAL
@@ -1823,6 +1940,16 @@
     }
     document.getElementById('addPropertyModal').classList.add('show');
     document.getElementById('propertyForm').reset();
+    const companyInput = document.getElementById('propCompany');
+    const companyHint = document.getElementById('companyHint');
+    if (companyInput) {
+      companyInput.value = currentCompanyName || '';
+      companyInput.readOnly = !!currentCompanyName;
+      companyInput.style.opacity = currentCompanyName ? '0.75' : '1';
+    }
+    if (companyHint) companyHint.textContent = currentCompanyName
+      ? `Linked to your account: ${currentCompanyName}`
+      : 'Company name is missing from this account. Enter it once and it will be saved to your account.';
     mainImageUrl = '';
     galleryImageUrls = ['', '', '', '', ''];
     document.getElementById('mainPreview').innerHTML = '';
@@ -1849,11 +1976,13 @@
       return;
     }
     
+    const company = (currentCompanyName || document.getElementById('propCompany').value.trim());
+    const companyKey = currentCompanyKey || normalizeCompanyKey(company);
     const name = document.getElementById('propName').value.trim();
     const location = document.getElementById('propLocation').value.trim();
     const whatsapp = document.getElementById('propWhatsApp').value.trim();
 
-    if (!name || !location || !whatsapp) {
+    if (!company || !name || !location || !whatsapp) {
       showToast('⚠️ Please fill in all required fields');
       return;
     }
@@ -1870,18 +1999,27 @@
     submitBtn.textContent = '⏳ Adding Property...';
 
     const propertyData = {
-      name, location, whatsapp, image: mainImageUrl, gallery,
+      company, companyKey, name, location, whatsapp, image: mainImageUrl, gallery,
       createdBy: firebaseAuth.currentUser.uid,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     };
 
     try {
       const docRef = await firebaseDb.collection('properties').add(propertyData);
-      properties.unshift({ id: docRef.id, name, location, whatsapp, image: mainImageUrl, gallery });
+      if (!currentCompanyName && firebaseAuth.currentUser) {
+        await firebaseDb.collection('users').doc(firebaseAuth.currentUser.uid).set({
+          companyName: company,
+          companyKey: companyKey,
+          name: company
+        }, {merge:true});
+        currentCompanyName = company;
+        currentCompanyKey = companyKey;
+      }
+      properties.unshift({ id: docRef.id, company, companyKey, name, location, whatsapp, image: mainImageUrl, gallery });
       showToast(`✅ Property "${name}" saved to Firebase!`);
     } catch (error) {
       console.error('Firestore property save error:', error);
-      properties.unshift({ name, location, whatsapp, image: mainImageUrl, gallery });
+      properties.unshift({ company, companyKey, name, location, whatsapp, image: mainImageUrl, gallery });
       savePropertiesLocal();
       showToast('⚠️ Firebase save failed; property kept locally.');
     }
@@ -1951,6 +2089,84 @@
   }
 
   // ============================================================
+  // AI PROPERTY ASSISTANT (Firebase AI Logic + local property context)
+  // ============================================================
+  let aiModel = null;
+  let aiChat = null;
+
+  function toggleAI() {
+    document.getElementById('aiPanel').classList.toggle('show');
+    if (document.getElementById('aiPanel').classList.contains('show')) {
+      setTimeout(() => document.getElementById('aiInput')?.focus(), 50);
+    }
+  }
+  function addAIMessage(text, type='bot') {
+    const box = document.getElementById('aiMessages');
+    const div = document.createElement('div');
+    div.className = `ai-msg ${type}`;
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+  function askAISuggestion(text) {
+    document.getElementById('aiInput').value = text;
+    sendAIMessage();
+  }
+  function propertyContext() {
+    return properties.map(p => `Company: ${p.company || 'WORLD PROPERTY INN L.L.C'} | Property: ${p.name} | Location: ${p.location} | WhatsApp: ${p.whatsapp || ''}`).join('\n');
+  }
+  function localAIAnswer(question) {
+    const q = question.toLowerCase();
+    if (q.includes('compan')) {
+      const companies = [...new Set(properties.map(p => p.company || 'WORLD PROPERTY INN L.L.C'))];
+      return `I found ${companies.length} compan${companies.length === 1 ? 'y' : 'ies'}:\n• ${companies.join('\n• ')}`;
+    }
+    const matches = properties.filter(p => [p.company,p.name,p.location].some(v => String(v || '').toLowerCase().includes(q)));
+    if (matches.length) return `I found ${matches.length} matching listing${matches.length===1?'':'s'}:\n${matches.slice(0,6).map(p => `• ${p.name} — ${p.location} (${p.company || 'WORLD PROPERTY INN L.L.C'})`).join('\n')}`;
+    if (/available|property|listing|home|house|villa|apartment|buy|rent/i.test(question)) return `We currently have ${properties.length} listing${properties.length===1?'':'s'}. Tell me a location, company name, or property name and I will narrow it down for you.`;
+    return `I can help you search ${properties.length} property listings. Try: “Show me Ajman”, “Find ABC Real Estate”, or “What properties are available?”`;
+  }
+  async function initPropertyAI() {
+    // Firebase AI Logic is loaded separately so the existing Auth/Firestore code stays stable.
+    try {
+      const { initializeApp, getApp } = await import('https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js');
+      const { getAI, getGenerativeModel, GoogleAIBackend } = await import('https://www.gstatic.com/firebasejs/12.18.0/firebase-ai.js');
+      let app;
+      try { app = getApp('worldPropertyAI'); } catch(e) { app = initializeApp(firebaseConfig, 'worldPropertyAI'); }
+      const ai = getAI(app, { backend: new GoogleAIBackend() });
+      aiModel = getGenerativeModel(ai, { model: 'gemini-3.7-flash', systemInstruction: 'You are the friendly AI property assistant for WORLD PROPERTY INN. Only use the supplied property listing context for factual property availability. Help clients compare listings, locations and companies. Never invent price, bedrooms, amenities or availability that are not provided. Encourage the client to contact the listing company for final details. Keep answers concise and helpful.' });
+    } catch(e) {
+      console.warn('Firebase AI Logic is not ready yet. Local property assistant will remain available.', e);
+    }
+  }
+  async function sendAIMessage() {
+    const input = document.getElementById('aiInput');
+    const question = input.value.trim();
+    if (!question) return;
+    input.value = '';
+    addAIMessage(question, 'user');
+    addAIMessage('Thinking…');
+    const thinking = document.getElementById('aiMessages').lastElementChild;
+    try {
+      if (!aiModel) await initPropertyAI();
+      if (aiModel) {
+        const prompt = `PROPERTY LISTINGS:\n${propertyContext() || 'No listings loaded yet.'}\n\nCLIENT QUESTION:\n${question}`;
+        const result = await aiModel.generateContent(prompt);
+        thinking.remove();
+        addAIMessage(result.response.text() || localAIAnswer(question));
+      } else {
+        await new Promise(r => setTimeout(r, 250));
+        thinking.remove();
+        addAIMessage(localAIAnswer(question));
+      }
+    } catch (e) {
+      console.warn('AI request failed:', e);
+      thinking.remove();
+      addAIMessage(localAIAnswer(question));
+    }
+  }
+
+  // ============================================================
   // QR CODE GENERATION
   // ============================================================
   function generateQRCodes() {
@@ -1958,23 +2174,23 @@
       try {
         new QRCode(document.getElementById('whatsappQr'), {
           text: 'https://wa.me/971501538777?text=Hello%2C%20interested%20in%20your%20properties',
-          width: 82,
-          height: 82,
+          width: 68,
+          height: 68,
           colorDark: '#c8a453',
           colorLight: '#1f1b15'
         });
         new QRCode(document.getElementById('locationQr'), {
           text: 'https://www.google.com/maps/search/?api=1&query=Horizon+Tower+Ajman',
-          width: 82,
-          height: 82,
+          width: 68,
+          height: 68,
           colorDark: '#c8a453',
           colorLight: '#1f1b15'
         });
         var vCard = 'BEGIN:VCARD\nVERSION:3.0\nFN:Al Farooq Real Estate\nTEL:+971501538777\nEMAIL:info@alfarooqestate.ae\nEND:VCARD';
         new QRCode(document.getElementById('contactQr'), {
           text: vCard,
-          width: 82,
-          height: 82,
+          width: 68,
+          height: 68,
           colorDark: '#c8a453',
           colorLight: '#1f1b15'
         });
@@ -2022,9 +2238,14 @@
   // ============================================================
   // INIT
   // ============================================================
-  document.addEventListener('DOMContentLoaded', async function() {
-    await loadProperties();
+  document.addEventListener('DOMContentLoaded', function() {
+    // Critical performance fix: paint content and QR codes immediately.
+    // Firebase/AI initialization happens in the background and never blocks first paint.
+    properties = [...defaultProperties];
+    renderProperties();
     generateQRCodes();
+    loadProperties();
+    initPropertyAI();
   });
 </script>
 </body>
