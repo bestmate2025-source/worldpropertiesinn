@@ -658,6 +658,18 @@
       padding: 10px;
     }
 
+    .team-whatsapp { display:inline-flex; align-items:center; justify-content:center; margin-top:0.75rem; padding:0.45rem 0.85rem; border:1px solid #2fa84b; border-radius:30px; color:#fff; text-decoration:none; font-size:0.78rem; transition:0.2s; }
+    .team-whatsapp:hover { background:#2fa84b; }
+    .contact-email { display:block; margin-top:0.45rem; color:#e9c584; text-decoration:none; font-size:0.95rem; }
+    .contact-form-wrap { padding:2rem; border-top:1px solid #b58742; background:#18140e; }
+    .contact-form-heading h2 { margin:0 0 0.35rem; color:#f3e0bc; }
+    .contact-form-heading p { margin:0 0 1.2rem; color:#bcab8b; }
+    .contact-form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.9rem; }
+    .contact-form input, .contact-form textarea { width:100%; box-sizing:border-box; background:#211b13; border:1px solid #806333; border-radius:12px; padding:0.85rem 1rem; color:#fff5df; outline:none; font:inherit; }
+    .contact-form textarea { margin-top:0.9rem; resize:vertical; min-height:120px; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color:#e1b25c; }
+    .contact-submit { margin-top:0.9rem; background:#4f3a1f; border:1px solid #e1b25c; color:#fff2dd; padding:0.75rem 1.4rem; border-radius:50px; cursor:pointer; font-weight:700; }
+    .contact-submit:hover { background:#6a4d28; }
     .contact-map-section {
       background: #1b1711;
       border-radius: 36px;
@@ -1213,7 +1225,9 @@
     @media(max-width:800px){.barcode-grid{grid-template-columns:repeat(3,1fr)!important}.footer-inner{grid-template-columns:repeat(2,1fr)!important}.footer-map iframe{height:100px}}
     @media(max-width:480px){.barcode-grid{grid-template-columns:repeat(3,1fr)!important;gap:.3rem!important}.barcode-card{padding:.45rem .2rem!important}.qr-container{min-height:72px;padding:3px!important}.qr-container img,.qr-container canvas{width:68px!important;height:68px!important}.barcode-card h3{font-size:.58rem!important}.footer-inner{grid-template-columns:1fr 1fr!important}.footer-map{grid-column:1/-1}}
 
-  </style>
+  
+    @media (max-width: 700px) { .contact-form-grid { grid-template-columns:1fr; } .contact-form-wrap, .contact-details { padding:1.25rem; } }
+</style>
 </head>
 <body>
 
@@ -1230,7 +1244,7 @@
       <a href="#about">ABOUT</a>
       <a href="#team">TEAM</a>
       <a href="#contact">CONTACT</a>
-      <div class="contact-phone">📞 +971 50 153 8777</div>
+      <div class="contact-phone">📞 +971 50 816 0834</div>
       <button class="auth-trigger" id="loginBtn" onclick="openAuth('login')">LOGIN</button>
       <div class="auth-user" id="authUserBox">
         <span>👤</span><span class="auth-user-email" id="authUserEmail"></span>
@@ -1304,12 +1318,13 @@
   <div id="team" class="team-section">
     <div class="section-title"><h2>OUR EXPERT TEAM</h2></div>
     <div class="team-grid">
-      <div class="team-card"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="team-img"><h3>Ahmed Al Farooqi</h3><div class="team-title">CEO</div><div class="team-desc">15+ years experience</div></div>
-      <div class="team-card"><img src="https://randomuser.me/api/portraits/women/68.jpg" class="team-img"><h3>Fatima Hassan</h3><div class="team-title">Head of Sales</div><div class="team-desc">Luxury specialist</div></div>
-      <div class="team-card"><img src="https://randomuser.me/api/portraits/men/45.jpg" class="team-img"><h3>Omar Rashid</h3><div class="team-title">Investment Advisor</div><div class="team-desc">Portfolio expert</div></div>
-      <div class="team-card"><img src="https://randomuser.me/api/portraits/women/89.jpg" class="team-img"><h3>Layla Mahmoud</h3><div class="team-title">Client Relations</div><div class="team-desc">Satisfaction guaranteed</div></div>
+      <div class="team-card"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="team-img" loading="lazy"><h3>Ahmed Al Farooqi</h3><div class="team-title">CEO</div><div class="team-desc">15+ years experience</div><a class="team-whatsapp" href="https://wa.me/971508160834?text=Hello%20Ahmed%2C%20I%20would%20like%20to%20discuss%20a%20property." target="_blank" rel="noopener">💬 WhatsApp</a></div>
+      <div class="team-card"><img src="https://randomuser.me/api/portraits/women/68.jpg" class="team-img" loading="lazy"><h3>Fatima Hassan</h3><div class="team-title">Head of Sales</div><div class="team-desc">Luxury specialist</div><a class="team-whatsapp" href="https://wa.me/971508160834?text=Hello%20Fatima%2C%20I%20would%20like%20to%20discuss%20a%20property." target="_blank" rel="noopener">💬 WhatsApp</a></div>
+      <div class="team-card"><img src="https://randomuser.me/api/portraits/men/45.jpg" class="team-img" loading="lazy"><h3>Omar Rashid</h3><div class="team-title">Investment Advisor</div><div class="team-desc">Portfolio expert</div><a class="team-whatsapp" href="https://wa.me/971508160834?text=Hello%20Omar%2C%20I%20would%20like%20to%20discuss%20a%20property." target="_blank" rel="noopener">💬 WhatsApp</a></div>
+      <div class="team-card"><img src="https://randomuser.me/api/portraits/women/89.jpg" class="team-img" loading="lazy"><h3>Layla Mahmoud</h3><div class="team-title">Client Relations</div><div class="team-desc">Satisfaction guaranteed</div><a class="team-whatsapp" href="https://wa.me/971508160834?text=Hello%20Layla%2C%20I%20would%20like%20to%20discuss%20a%20property." target="_blank" rel="noopener">💬 WhatsApp</a></div>
     </div>
   </div>
+
 
   <!-- QR -->
   <div class="barcodes-section">
@@ -1327,9 +1342,26 @@
       <div class="contact-info">
         <div class="office">WORLD PROPERTY INN L.L.C</div>
         <div style="color:#e1ca9c;">📍 Horizon Tower, Block D Office No. 602 - Ajman</div>
-        <a href="tel:+971501538777" class="phone-big">📞 +971 50 153 8777</a>
+        <a href="tel:+971508160834" class="phone-big">📞 +971 50 816 0834</a>
+        <a href="mailto:worldpropertiesinn@gmail.com" class="contact-email">✉️ worldpropertiesinn@gmail.com</a>
       </div>
-      <a class="direction-btn" href="https://www.google.com/maps/dir//Horizon+Tower,+Ajman" target="_blank">📍 GET DIRECTIONS</a>
+      <a class="direction-btn" href="https://www.google.com/maps/dir//Horizon+Tower,+Ajman" target="_blank" rel="noopener">📍 GET DIRECTIONS</a>
+    </div>
+    <div class="contact-form-wrap">
+      <div class="contact-form-heading"><h2>CONTACT US</h2><p>Send us a message and our team will get back to you.</p></div>
+      <form class="contact-form" action="https://formsubmit.co/worldpropertiesinn@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New World Property Inn Website Message">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <div class="contact-form-grid">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <input type="tel" name="phone" placeholder="Phone / WhatsApp">
+          <input type="text" name="subject" placeholder="Subject">
+        </div>
+        <textarea name="message" rows="5" placeholder="Your message..." required></textarea>
+        <button type="submit" class="contact-submit">📩 SEND MESSAGE</button>
+      </form>
     </div>
   </div>
 </div>
@@ -1337,9 +1369,9 @@
 <!-- FOOTER -->
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-col"><h4>WORLD PROPERTY INN</h4><p>📍 Horizon Tower, Ajman</p><p>📞 +971 50 153 8777</p></div>
+    <div class="footer-col"><h4>WORLD PROPERTY INN</h4><p>📍 Horizon Tower, Ajman</p><p>📞 +971 50 816 0834</p><p>✉️ worldpropertiesinn@gmail.com</p></div>
     <div class="footer-col"><h4>EXPLORE</h4><a href="#listings">Properties</a><a href="#about">About</a><a href="#team">Team</a></div>
-    <div class="footer-col"><h4>CONNECT</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="tel:+971501538777">Call Us</a></div>
+    <div class="footer-col"><h4>CONNECT</h4><a href="mailto:worldpropertiesinn@gmail.com">Email Us</a><a href="https://wa.me/971508160834" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+971508160834">Call Us</a></div>
     <div class="footer-col footer-map"><div class="footer-map-label">📍 OUR OFFICE · AJMAN</div>
       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.285191327787!2d55.43276431501469!3d25.313436483841166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5f3b2e9b9b9b%3A0x2b5b5b5b5b5b5b!2sHorizon%20Towers!5e0!3m2!1sen!2sae" loading="lazy" allowfullscreen></iframe>
     </div>
@@ -1527,12 +1559,13 @@
   // Firebase Console -> Project settings -> Your apps -> Web app
   // ============================================================
   const firebaseConfig = {
-    apiKey: 'YOUR_FIREBASE_API_KEY',
-    authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT_ID.firebasestorage.app',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    appId: 'YOUR_FIREBASE_APP_ID'
+    apiKey: 'AIzaSyALXhI2oBnR6n9bjNIgnjZag2c1kvEgUMo',
+    authDomain: 'world-property-inn.firebaseapp.com',
+    projectId: 'world-property-inn',
+    storageBucket: 'world-property-inn.firebasestorage.app',
+    messagingSenderId: '917063545410',
+    appId: '1:917063545410:web:06f2aa41da01f47cceb3db',
+    measurementId: 'G-6JD5BQBYXC'
   };
 
   let firebaseReady = false;
@@ -1907,7 +1940,7 @@
       card.className = 'property-card';
       const galleryImages = prop.gallery && prop.gallery.length > 0 ? prop.gallery : [prop.image];
       const safeGallery = JSON.stringify(galleryImages).replace(/</g, '\\u003c');
-      const whatsappNumber = prop.whatsapp || '971543612414';
+      const whatsappNumber = prop.whatsapp || '971508160834';
       const company = prop.company || 'WORLD PROPERTY INN L.L.C';
       const imageUrl = prop.image || 'https://i.ibb.co/7d56JBqz/G1-J.jpg';
       card.innerHTML = `
@@ -2173,7 +2206,7 @@
     if (document.getElementById('whatsappQr')) {
       try {
         new QRCode(document.getElementById('whatsappQr'), {
-          text: 'https://wa.me/971501538777?text=Hello%2C%20interested%20in%20your%20properties',
+          text: 'https://wa.me/971508160834?text=Hello%2C%20interested%20in%20your%20properties',
           width: 68,
           height: 68,
           colorDark: '#c8a453',
@@ -2186,7 +2219,7 @@
           colorDark: '#c8a453',
           colorLight: '#1f1b15'
         });
-        var vCard = 'BEGIN:VCARD\nVERSION:3.0\nFN:Al Farooq Real Estate\nTEL:+971501538777\nEMAIL:info@alfarooqestate.ae\nEND:VCARD';
+        var vCard = 'BEGIN:VCARD\nVERSION:3.0\nFN:Al Farooq Real Estate\nTEL:+971508160834\nEMAIL:info@alfarooqestate.ae\nEND:VCARD';
         new QRCode(document.getElementById('contactQr'), {
           text: vCard,
           width: 68,
