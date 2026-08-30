@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WORLD PROPERTY INN · Property Manager</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0f0e0a;
+      color: #ece8e0;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      width: 100%;
+    }
+
+    .site-header {
+      background: #1a1712;
+      border-bottom: 2px solid #c8a84e;
+      padding: 0.8rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.8);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .diamond-big {
+      color: #e4bc6e;
+      font-size: 2.3rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px #c8a15e);
+    }
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, #f3e0be, #e9c584);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo-text span {
+      background: #2c2418;
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: #e9cfa5;
+      border: 1px solid #c8a453;
+    }
+    .main-nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .main-nav a {
+      color: #e7dbbc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      padding-bottom: 4px;
+      cursor: pointer;
+    }
+    .main-nav a:hover { color: #f5cf8c; }
+    .contact-phone {
+      background: #2a241b;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      border: 1px solid #dbb15c;
+      color: #f8e2be;
+    }
+
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 75vh;
+      background-image: url('https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=1600');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3rem;
+      border-radius: 0 0 48px 48px;
+      overflow: hidden;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(125deg, rgba(15,14,10,0.88) 0%, rgba(30,26,18,0.7) 60%, rgba(70,55,30,0.55) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 950px;
+      padding: 2rem;
+      text-align: center;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 8vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.3rem;
+    }
+    .hero-highlight {
+      background: linear-gradient(135deg, #f7e5c2, #e5bd6f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-description {
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      color: rgba(255,250,235,0.9);
+      max-width: 720px;
+      margin: 0 auto 2rem;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      padding: 1.8rem 0;
+      border-top: 1px solid rgba(210,175,85,0.35);
+    }
+    .stat-number {
+      font-size: 2.3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff2df, #eccb8b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255,245,215,0.85);
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .section-title h2 {
+      font-size: 2rem;
+      font-weight: 500;
+      color: #f7e9d3;
+      border-left: 5px solid #e9bd6a;
+      padding-left: 1rem;
+      background: linear-gradient(90deg, #26201a 0%, transparent 100%);
+    }
+
+    .add-property-btn {
+      background: linear-gradient(135deg, #d9a341, #b57c2e);
+      color: #1e1b15;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .add-property-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(217, 163, 65, 0.3);
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .property-card {
+      background: #1f1b15;
+      border-radius: 28px;
+      border: 1px solid #b7904b;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      position: relative;
+    }
+    .property-card:hover {
+      transform: translateY(-6px);
+      border-color: #e9bc6c;
+    }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid #b48b3e;
+    }
+    .whatsapp-overlay {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      border-radius: 50px;
+      padding: 5px 12px 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #2fa84b;
+      color: white;
+      font-size: 0.8rem;
+      text-decoration: none;
+      z-index: 2;
+    }
+    .whatsapp-overlay svg {
+      width: 16px;
+      height: 16px;
+      fill: #fff;
+    }
+    .card-content {
+      padding: 1.2rem 1rem 1.5rem;
+    }
+    .card-content h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #fbebce;
+    }
+    .address {
+      color: #bcab8b;
+      font-size: 0.85rem;
+      margin: 0.5rem 0 0.8rem;
+      border-left: 2px solid #dcb161;
+      padding-left: 0.6rem;
+    }
+    .view-btn {
+      background: transparent;
+      border: 1px solid #b8934a;
+      color: #f5e2c2;
+      padding: 0.4rem 1.3rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .view-btn:hover {
+      background: #3b3022;
+      border-color: #e7c482;
+    }
+
+    .gallery-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .gallery-modal.show { display: flex; }
+    .gallery-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+    }
+    .gallery-image {
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      border-radius: 10px;
+      border: 2px solid #c8a453;
+    }
+    .gallery-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+      background: #c8a453;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #c8a453;
+      color: #1a1712;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .gallery-prev { left: -60px; }
+    .gallery-next { right: -60px; }
+    .gallery-counter {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #c8a453;
+      color: #1a1712;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    /* ===== ADD PROPERTY MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: #1f1b15;
+      border: 2px solid #c8a453;
+      border-radius: 30px;
+      padding: 2.5rem;
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-box h2 {
+      color: #f7e9d3;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid #e9bd6a;
+      padding-left: 1rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: #bcab8b;
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .modal-close:hover { color: #f5cf8c; }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      color: #e7dbbc;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid #b7904b;
+      background: #0f0e0a;
+      color: #ece8e0;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #e9bd6a;
+      box-shadow: 0 0 0 3px rgba(233, 189, 106, 0.2);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-hint {
+      color: #8a784e;
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #d9a341, #b57c2e);
+      color: #1e1b15;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(217, 163, 65, 0.3);
+    }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ===== IMAGE UPLOAD STYLES ===== */
+    .upload-area {
+      border: 2px dashed #b7904b;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+      background: #0f0e0a;
+      position: relative;
+    }
+    .upload-area:hover {
+      border-color: #e9bd6a;
+      background: #1a1712;
+    }
+    .upload-area input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .upload-area .upload-icon {
+      font-size: 2rem;
+      color: #e9c584;
+    }
+    .upload-area .upload-text {
+      color: #bcab8b;
+      font-size: 0.9rem;
+    }
+    .upload-area .file-name {
+      color: #f7e9d3;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+    }
+    .upload-preview {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .upload-preview img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #b7904b;
+    }
+    .upload-preview .preview-item {
+      position: relative;
+    }
+    .upload-preview .remove-img {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #c0392b;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      line-height: 20px;
+      text-align: center;
+    }
+    .upload-progress {
+      height: 4px;
+      background: #2a241b;
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+      display: none;
+    }
+    .upload-progress .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #d9a341, #e9bd6a);
+      width: 0%;
+      transition: width 0.3s;
+      border-radius: 2px;
+    }
+    .upload-progress.active {
+      display: block;
+    }
+    .upload-status {
+      color: #8a784e;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .about-section, .team-section, .barcodes-section, .contact-map-section {
+      margin: 3rem 0;
+    }
+    .about-section {
+      background: linear-gradient(135deg, #1a1712 0%, #1f1b15 100%);
+      border-radius: 40px;
+      padding: 3rem;
+      border: 1px solid #c8a453;
+    }
+    .about-content {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .about-text h3 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #fff, #e9c584);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.5rem;
+    }
+    .about-text p { color: #bcab8b; line-height: 1.8; margin-bottom: 1.5rem; }
+    .about-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: rgba(255,255,255,0.03);
+      padding: 1rem;
+      border-radius: 16px;
+      border: 1px solid #b7904b;
+    }
+    .feature-icon { font-size: 1.5rem; color: #e9c584; }
+    .feature-item h4 { color: #fbebce; font-size: 1rem; }
+    .feature-item p { color: #8a784e; font-size: 0.85rem; }
+    .about-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      background: rgba(0,0,0,0.3);
+      padding: 2rem;
+      border-radius: 30px;
+      border: 1px solid #b7904b;
+    }
+    .about-stat-card {
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+      background: #1f1b15;
+      border-radius: 20px;
+      border: 1px solid #b7904b;
+    }
+    .about-stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #e9c584);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .about-stat-label { color: #bcab8b; font-size: 0.85rem; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .team-card {
+      background: #1f1b15;
+      border-radius: 24px;
+      border: 1px solid #b7904b;
+      text-align: center;
+      padding: 1.5rem;
+      transition: 0.25s;
+    }
+    .team-card:hover { transform: translateY(-5px); border-color: #e9bc6c; }
+    .team-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      border: 3px solid #e9c584;
+    }
+    .team-card h3 { color: #fbebce; font-size: 1.2rem; }
+    .team-title { color: #e9c584; font-size: 0.85rem; }
+    .team-desc { color: #8a784e; font-size: 0.8rem; }
+
+    .barcode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .barcode-card {
+      background: #1f1b15;
+      border-radius: 24px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      border: 1px solid #b7904b;
+    }
+    .barcode-card h3 { color: #fbebce; }
+    .qr-container {
+      display: flex;
+      justify-content: center;
+      margin: 1rem 0;
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .contact-map-section {
+      background: #1b1711;
+      border-radius: 36px;
+      border: 1px solid #b9914c;
+      overflow: hidden;
+    }
+    .map-container { width: 100%; height: 320px; }
+    .map-container iframe { width: 100%; height: 100%; border: 0; }
+    .contact-details {
+      padding: 2rem;
+      background: #18140e;
+      border-top: 1px solid #b58742;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .contact-info .office {
+      font-size: 1.4rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #f6e2bc, #eac481);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .phone-big {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fad991;
+      text-decoration: none;
+    }
+    .direction-btn {
+      background: #4f3a1f;
+      border: 1px solid #e1b25c;
+      color: #fff2dd;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .site-footer {
+      background: #13100b;
+      border-top: 2px solid #aa8542;
+      margin-top: 2rem;
+      padding: 2.5rem 1.5rem 2rem;
+      color: #cfbc96;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+    .footer-col h4 {
+      color: #f3e0bc;
+      border-left: 3px solid #e6bf72;
+      padding-left: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .footer-col p, .footer-col a {
+      color: #b89f72;
+      display: block;
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+    }
+    .copyright {
+      max-width: 1280px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      text-align: center;
+      border-top: 1px solid #2b241b;
+      color: #a48348;
+      font-size: 0.8rem;
+    }
+
+    .extra-images-panel {
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .extra-images-panel.show-extra { display: grid; }
+    .extra-card {
+      background: #1e1a14;
+      border-radius: 20px;
+      border: 1px solid #b98f46;
+      padding: 0.6rem;
+    }
+    .extra-card img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 16px;
+      object-fit: cover;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2a241b;
+      border: 2px solid #e9bd6a;
+      color: #f7e9d3;
+      padding: 1rem 2rem;
+      border-radius: 16px;
+      z-index: 9999;
+      display: none;
+      animation: slideIn 0.5s ease;
+      max-width: 400px;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ===== GALLERY IMAGE UPLOAD CONTAINER ===== */
+    .gallery-upload-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .gallery-upload-grid .upload-area {
+      min-height: 80px;
+      padding: 0.5rem;
+    }
+    .gallery-upload-grid .upload-area .upload-icon {
+      font-size: 1.2rem;
+    }
+    .gallery-upload-grid .upload-area .upload-text {
+      font-size: 0.7rem;
+    }
+    .gallery-upload-grid .upload-preview img {
+      width: 60px;
+      height: 60px;
+    }
+    .gallery-upload-grid .upload-area .file-name {
+      font-size: 0.7rem;
+    }
+
+    .whatsapp-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .whatsapp-field input {
+      flex: 1;
+    }
+    .whatsapp-field .country-code {
+      color: #bcab8b;
+      font-size: 1rem;
+      background: #0f0e0a;
+      padding: 0.8rem 0.5rem;
+      border: 1px solid #b7904b;
+      border-radius: 12px;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .property-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .barcode-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-content { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .property-grid, .team-grid, .barcode-grid { grid-template-columns: 1fr; }
+      .modal-box { padding: 1.5rem; }
+      .gallery-upload-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ==========================================================
+       MODERN PROPERTY-PORTAL REDESIGN
+       Visual/template changes only — existing JS functionality kept.
+       ========================================================== */
+    body {
+      background: #11100d;
+      color: #ece8e0;
+    }
+    .site-header {
+      padding: 0.55rem 1.2rem;
+      background: rgba(26,23,18,0.98);
+      border-bottom: 1px solid #8f7137;
+      box-shadow: 0 4px 18px rgba(0,0,0,.35);
+    }
+    .header-inner { max-width: 1380px; gap: .7rem; }
+    .logo-area { gap: 8px; }
+    .diamond-big { font-size: 1.65rem; }
+    .logo-text { font-size: 1.15rem; letter-spacing: .2px; }
+    .logo-text span { font-size: .62rem; padding: .15rem .55rem; }
+    .main-nav { gap: 1rem; }
+    .main-nav a { font-size: .78rem; padding-bottom: 2px; }
+    .contact-phone { padding: .3rem .75rem; font-size: .76rem; }
+
+    .hero-section {
+      min-height: 310px;
+      height: 310px;
+      margin-bottom: 0;
+      border-radius: 0;
+      background-position: center 48%;
+      align-items: center;
+    }
+    .hero-overlay {
+      background: linear-gradient(90deg, rgba(15,14,10,.88), rgba(30,26,18,.64) 55%, rgba(70,55,30,.35));
+    }
+    .hero-content {
+      max-width: 1380px;
+      width: 100%;
+      padding: 1.5rem 1.2rem;
+      text-align: left;
+    }
+    .hero-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-bottom: .55rem;
+      line-height: 1.12;
+    }
+    .hero-description {
+      font-size: .95rem;
+      margin: 0 0 1rem;
+      max-width: 600px;
+    }
+    .hero-stats {
+      justify-content: flex-start;
+      gap: 1.6rem;
+      padding: .8rem 0 0;
+      border-top: 1px solid rgba(210,175,85,.3);
+      max-width: 520px;
+    }
+    .stat-number { font-size: 1.35rem; }
+    .stat-label { font-size: .62rem; }
+
+    /* Search/filter strip inspired by modern property portals */
+    .hero-content::after {
+      content: '⌕  Search location     │     Residential     │     Beds & Baths     │     Price (AED)     │     More Filters     │     SEARCH';
+      display: block;
+      margin-top: 1.15rem;
+      max-width: 940px;
+      padding: .9rem 1rem;
+      border: 1px solid #9b7b3d;
+      border-radius: 10px;
+      background: rgba(18,16,12,.9);
+      color: #d9c28f;
+      font-size: .76rem;
+      letter-spacing: .1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 8px 22px rgba(0,0,0,.25);
+    }
+
+    .container {
+      max-width: 1380px;
+      padding: 1.05rem 1.2rem 2rem;
+    }
+    .section-title {
+      margin: .25rem 0 .8rem;
+      padding-bottom: .55rem;
+      border-bottom: 1px solid #30281b;
+    }
+    .section-title h2 {
+      font-size: 1.2rem;
+      border-left: 3px solid #e9bd6a;
+      padding-left: .65rem;
+      background: none;
+    }
+    .add-property-btn {
+      padding: .55rem 1rem;
+      font-size: .78rem;
+      border-radius: 9px;
+    }
+
+    /* Compact listing layout: image left, details right */
+    .property-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: .65rem;
+      margin-top: .6rem;
+    }
+    .property-card {
+      min-height: 164px;
+      display: grid;
+      grid-template-columns: 255px minmax(0,1fr);
+      background: #1a1813;
+      border: 1px solid #403522;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.18);
+      overflow: hidden;
+    }
+    .property-card:hover {
+      transform: none;
+      border-color: #a98343;
+      box-shadow: 0 6px 18px rgba(0,0,0,.28);
+    }
+    .card-img {
+      width: 255px;
+      height: 164px;
+      aspect-ratio: auto;
+      border-bottom: 0;
+      border-right: 1px solid #6d552d;
+    }
+    .card-content {
+      min-width: 0;
+      padding: .8rem .95rem .75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card-content h3 {
+      font-size: 1.05rem;
+      color: #f4e6c9;
+      margin-bottom: .3rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-content h3::before {
+      content: 'FEATURED';
+      display: inline-block;
+      margin-right: .45rem;
+      padding: .16rem .35rem;
+      border-radius: 3px;
+      background: #8d6c34;
+      color: #fff4da;
+      font-size: .5rem;
+      letter-spacing: .45px;
+      vertical-align: 2px;
+    }
+    .address {
+      color: #b8a57f;
+      font-size: .76rem;
+      margin: .15rem 0 .7rem;
+      border-left: 0;
+      padding-left: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .address::before { content: '⌖ '; color: #d7ad58; }
+    .view-btn {
+      align-self: flex-start;
+      padding: .4rem .8rem;
+      border-radius: 6px;
+      font-size: .72rem;
+      background: #2b2419;
+      border-color: #7f6334;
+    }
+    .whatsapp-overlay {
+      top: auto;
+      right: 12px;
+      bottom: 12px;
+      padding: 5px 9px 5px 7px;
+      font-size: .68rem;
+      background: rgba(20,18,14,.92);
+    }
+
+    /* Small result-toolbar look */
+    #listings::before {
+      content: 'Rent  ·  Buy  ·  All Properties';
+      display: block;
+      color: #a88d5d;
+      font-size: .68rem;
+      font-weight: 500;
+      margin-bottom: .25rem;
+      letter-spacing: .3px;
+    }
+
+    /* Keep lower sections compact so the homepage feels like a portal */
+    .about-section, .team-section, .barcodes-section, .contact-map-section { margin: 2rem 0; }
+    .about-section { border-radius: 14px; padding: 1.6rem; }
+    .about-content { gap: 1.5rem; }
+    .about-text h3 { font-size: 1.5rem; margin-bottom: .8rem; }
+    .about-text p { font-size: .86rem; line-height: 1.65; margin-bottom: 1rem; }
+    .team-grid { gap: .9rem; margin-top: 1rem; }
+
+    @media (max-width: 800px) {
+      .main-nav a, .contact-phone { display: none; }
+      .hero-section { min-height: 285px; height: 285px; }
+      .hero-content::after { margin-top: .8rem; }
+      .property-card { grid-template-columns: 150px minmax(0,1fr); min-height: 145px; }
+      .card-img { width: 150px; height: 145px; }
+      .card-content { padding: .65rem .7rem; }
+      .card-content h3 { font-size: .9rem; }
+      .address { font-size: .68rem; }
+      .whatsapp-overlay { bottom: 8px; right: 8px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding-left: .65rem; padding-right: .65rem; }
+      .logo-text { font-size: .9rem; }
+      .logo-text span { display: none; }
+      .hero-title { font-size: 1.65rem; }
+      .hero-description { font-size: .8rem; }
+      .hero-stats { gap: .8rem; }
+      .property-card { grid-template-columns: 120px minmax(0,1fr); min-height: 130px; }
+      .card-img { width: 120px; height: 130px; }
+      .card-content h3::before { display: none; }
+      .card-content h3 { font-size: .8rem; }
+      .address { font-size: .62rem; }
+      .view-btn { font-size: .62rem; padding: .32rem .55rem; }
+      .whatsapp-overlay { font-size: 0; width: 28px; height: 28px; padding: 5px; justify-content: center; }
+      .whatsapp-overlay svg { width: 15px; height: 15px; }
+    }
+
+    /* ================= AUTHENTICATION UI ================= */
+    .auth-trigger {
+      background: transparent;
+      border: 1px solid #d7ad58;
+      color: #f8e2be;
+      padding: .48rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .82rem;
+      transition: .2s;
+    }
+    .auth-trigger:hover { background:#2c2418; transform:translateY(-1px); }
+    .auth-user {
+      display:none;
+      align-items:center;
+      gap:.55rem;
+      color:#f1dfbd;
+      font-size:.8rem;
+    }
+    .auth-user.show { display:flex; }
+    .auth-user-email { max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .auth-logout {
+      background:#2b2419;
+      border:1px solid #7f6334;
+      color:#f5dfb9;
+      padding:.4rem .7rem;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .auth-overlay {
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(7,6,4,.82);
+      backdrop-filter:blur(8px);
+      z-index:5000;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .auth-overlay.show { display:flex; }
+    .auth-box {
+      width:min(430px,100%);
+      background:#1f1b15;
+      border:1px solid #b7904b;
+      border-radius:24px;
+      box-shadow:0 25px 80px rgba(0,0,0,.55);
+      padding:28px;
+      position:relative;
+    }
+    .auth-close {
+      position:absolute;
+      right:16px;
+      top:12px;
+      background:none;
+      border:0;
+      color:#e8d7b5;
+      font-size:28px;
+      cursor:pointer;
+    }
+    .auth-brand {
+      text-align:center;
+      margin-bottom:20px;
+    }
+    .auth-brand .auth-mark { font-size:2.2rem; color:#e4bc6e; }
+    .auth-brand h2 { color:#f7e9d3; font-size:1.45rem; margin-top:4px; }
+    .auth-brand p { color:#b8a57f; font-size:.78rem; margin-top:4px; }
+    .auth-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; background:#14120e; padding:5px; border-radius:10px; margin-bottom:18px; }
+    .auth-tab { border:0; background:transparent; color:#a88d5d; padding:10px; border-radius:7px; cursor:pointer; font-weight:700; }
+    .auth-tab.active { background:#2c2418; color:#f5d899; }
+    .auth-form { display:none; }
+    .auth-form.active { display:block; }
+    .auth-field { margin-bottom:13px; }
+    .auth-field label { display:block; color:#e6d4b0; font-size:.78rem; margin-bottom:6px; }
+    .auth-field input {
+      width:100%; padding:12px 13px; border-radius:10px; border:1px solid #604c2d;
+      background:#11100d; color:#f5ead5; outline:none; font-size:.9rem;
+    }
+    .auth-field input:focus { border-color:#d7ad58; box-shadow:0 0 0 3px rgba(215,173,88,.1); }
+    .auth-submit {
+      width:100%; border:0; border-radius:10px; padding:12px; cursor:pointer;
+      background:linear-gradient(135deg,#d9a341,#b57c2e); color:#1e1b15; font-weight:800; font-size:.9rem;
+      margin-top:4px;
+    }
+    .auth-submit:disabled { opacity:.6; cursor:not-allowed; }
+    .auth-message { min-height:18px; margin-top:10px; text-align:center; font-size:.75rem; color:#e9bc6c; }
+    .auth-switch { text-align:center; color:#9e8b6b; font-size:.74rem; margin-top:14px; }
+    .auth-switch a { color:#e9bc6c; cursor:pointer; text-decoration:none; }
+    .auth-note { color:#796b53; font-size:.66rem; line-height:1.45; margin-top:12px; text-align:center; }
+    @media(max-width:800px){
+      .auth-user-email{display:none}
+      .auth-trigger{padding:.4rem .7rem;font-size:.72rem}
+    }
+
+    /* ===== FINAL COMPACT LAYOUT ===== */
+    .barcodes-section { margin: 1.1rem 0 !important; }
+    .barcodes-header h2 { font-size: 1rem !important; margin-bottom: .45rem; }
+    .barcode-grid { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: .55rem !important; }
+    .barcode-card { border-radius: 10px !important; padding: .65rem .5rem !important; }
+    .barcode-card h3 { font-size: .72rem !important; }
+    .qr-container { margin: .45rem 0 0 !important; padding: 5px !important; border-radius: 8px !important; min-height: 88px; }
+    .qr-container img, .qr-container canvas { width: 82px !important; height: 82px !important; display:block; margin:auto; }
+    .team-section { margin: 1.15rem 0 !important; }
+    .team-section .section-title { margin: .1rem 0 .55rem !important; padding-bottom: .35rem !important; }
+    .team-section .section-title h2 { font-size: .92rem !important; }
+    .team-grid { gap: .55rem !important; margin-top: .55rem !important; }
+    .team-card { border-radius: 10px !important; padding: .65rem .45rem !important; }
+    .team-img { width:64px !important; height:64px !important; border-width:2px !important; margin-bottom:.4rem !important; }
+    .team-card h3 { font-size:.78rem !important; } .team-title {font-size:.66rem !important;} .team-desc {font-size:.62rem !important;}
+    .contact-map-section { margin:1rem 0 !important; border-radius:10px !important; }
+    .contact-map-section .map-container { display:none !important; }
+    .contact-details { padding:.8rem 1rem !important; gap:.7rem !important; }
+    .contact-info .office { font-size:.92rem !important; } .contact-info > div:not(.office) {font-size:.72rem !important;}
+    .phone-big {font-size:.95rem !important; gap:6px !important;} .direction-btn {padding:.45rem .75rem !important;font-size:.68rem !important;}
+    .site-footer {padding:1.15rem 1rem .8rem !important;margin-top:.8rem !important;}
+    .footer-inner {display:grid !important;grid-template-columns:1.1fr .7fr .7fr 1.4fr;gap:1rem !important;}
+    .footer-col h4 {font-size:.72rem !important;margin-bottom:.45rem !important;padding-left:.5rem !important;}
+    .footer-col p,.footer-col a {font-size:.65rem !important;margin-bottom:.28rem !important;}
+    .footer-map {min-width:0;} .footer-map iframe {width:100%;height:105px;border:1px solid #5e4a2b;border-radius:7px;display:block;}
+    .footer-map-label {color:#b89f72;font-size:.62rem;margin-bottom:.35rem;} .copyright {margin-top:.75rem !important;padding-top:.65rem !important;font-size:.62rem !important;}
+    @media(max-width:800px){.barcode-grid{grid-template-columns:repeat(3,1fr)!important}.footer-inner{grid-template-columns:repeat(2,1fr)!important}.footer-map iframe{height:100px}}
+    @media(max-width:480px){.barcode-grid{grid-template-columns:repeat(3,1fr)!important;gap:.3rem!important}.barcode-card{padding:.45rem .2rem!important}.qr-container{min-height:72px;padding:3px!important}.qr-container img,.qr-container canvas{width:68px!important;height:68px!important}.barcode-card h3{font-size:.58rem!important}.footer-inner{grid-template-columns:1fr 1fr!important}.footer-map{grid-column:1/-1}}
+
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-area" onclick="location.href='#home'">
+      <span class="diamond-big">⬥</span>
+      <div class="logo-text">WORLD PROPERTY INN <span>REAL ESTATE</span></div>
+    </div>
+    <nav class="main-nav">
+      <a href="#home">HOME</a>
+      <a href="#listings">LISTINGS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#team">TEAM</a>
+      <a href="#contact">CONTACT</a>
+      <div class="contact-phone">📞 +971 50 153 8777</div>
+      <button class="auth-trigger" id="loginBtn" onclick="openAuth('login')">LOGIN</button>
+      <div class="auth-user" id="authUserBox">
+        <span>👤</span><span class="auth-user-email" id="authUserEmail"></span>
+        <button class="auth-logout" onclick="logoutUser()">Logout</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Find a <span class="hero-highlight">property</span> that feels like home.</h1>
+    <p class="hero-description">Browse premium properties, trusted listings and prime locations across the UAE.</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-number">220+</span><span class="stat-label">Properties</span></div>
+      <div class="stat-item"><span class="stat-number">15+</span><span class="stat-label">Years Trust</span></div>
+      <div class="stat-item"><span class="stat-number">980+</span><span class="stat-label">Happy Clients</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- LISTINGS SECTION -->
+  <div class="section-title" id="listings">
+    <h2>OUR EXCLUSIVE PORTFOLIO</h2>
+    <button class="add-property-btn" id="addPropertyBtn" onclick="openAddProperty()" style="display:none;">
+      ➕ ADD PROPERTY
+    </button>
+  </div>
+
+  <!-- PROPERTY GRID -->
+  <div class="property-grid" id="propertyGrid"></div>
+
+  <!-- EXTRA PANEL -->
+  <div class="extra-images-panel" id="extraPanel">
+    <div class="extra-card"><img src="https://picsum.photos/id/45/300/300"/><p>Infinity Pool</p></div>
+    <div class="extra-card"><img src="https://picsum.photos/id/46/300/300"/><p>Night View</p></div>
+    <div class="extra-card"><img src="https://picsum.photos/id/47/300/300"/><p>Lobby</p></div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="about-section">
+    <div class="about-content">
+      <div class="about-text">
+        <h3>About WORLD PROPERTY IN</h3>
+        <p>Founded in 2010, WORLD PROPERTY INN Real Estate Invest L.L.C has established itself as a premier real estate firm in Ajman and the Northern Emirates.</p>
+        <div class="about-features">
+          <div class="feature-item"><span class="feature-icon">⭐</span><div><h4>Market Leaders</h4><p>Top-rated in Ajman</p></div></div>
+          <div class="feature-item"><span class="feature-icon">🏆</span><div><h4>Award Winning</h4><p>Excellence 2024</p></div></div>
+          <div class="feature-item"><span class="feature-icon">🤝</span><div><h4>Trusted Partners</h4><p>Top developers</p></div></div>
+          <div class="feature-item"><span class="feature-icon">🌍</span><div><h4>Global Reach</h4><p>International clients</p></div></div>
+        </div>
+      </div>
+      <div class="about-stats-grid">
+        <div class="about-stat-card"><div class="about-stat-number">15+</div><div class="about-stat-label">Years</div></div>
+        <div class="about-stat-card"><div class="about-stat-number">980+</div><div class="about-stat-label">Clients</div></div>
+        <div class="about-stat-card"><div class="about-stat-number">220+</div><div class="about-stat-label">Sold</div></div>
+        <div class="about-stat-card"><div class="about-stat-number">25+</div><div class="about-stat-label">Agents</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM -->
+  <div id="team" class="team-section">
+    <div class="section-title"><h2>OUR EXPERT TEAM</h2></div>
+    <div class="team-grid">
+      <div class="team-card"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="team-img"><h3>Ahmed Al Farooqi</h3><div class="team-title">CEO</div><div class="team-desc">15+ years experience</div></div>
+      <div class="team-card"><img src="https://randomuser.me/api/portraits/women/68.jpg" class="team-img"><h3>Fatima Hassan</h3><div class="team-title">Head of Sales</div><div class="team-desc">Luxury specialist</div></div>
+      <div class="team-card"><img src="https://randomuser.me/api/portraits/men/45.jpg" class="team-img"><h3>Omar Rashid</h3><div class="team-title">Investment Advisor</div><div class="team-desc">Portfolio expert</div></div>
+      <div class="team-card"><img src="https://randomuser.me/api/portraits/women/89.jpg" class="team-img"><h3>Layla Mahmoud</h3><div class="team-title">Client Relations</div><div class="team-desc">Satisfaction guaranteed</div></div>
+    </div>
+  </div>
+
+  <!-- QR -->
+  <div class="barcodes-section">
+    <div class="barcodes-header"><h2>📱 Scan & Connect</h2></div>
+    <div class="barcode-grid">
+      <div class="barcode-card"><h3>💬 WhatsApp</h3><div id="whatsappQr" class="qr-container"></div></div>
+      <div class="barcode-card"><h3>📍 Location</h3><div id="locationQr" class="qr-container"></div></div>
+      <div class="barcode-card"><h3>📇 Contact</h3><div id="contactQr" class="qr-container"></div></div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="contact-map-section">
+    <div class="contact-details">
+      <div class="contact-info">
+        <div class="office">WORLD PROPERTY INN L.L.C</div>
+        <div style="color:#e1ca9c;">📍 Horizon Tower, Block D Office No. 602 - Ajman</div>
+        <a href="tel:+971501538777" class="phone-big">📞 +971 50 153 8777</a>
+      </div>
+      <a class="direction-btn" href="https://www.google.com/maps/dir//Horizon+Tower,+Ajman" target="_blank">📍 GET DIRECTIONS</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>WORLD PROPERTY INN</h4><p>📍 Horizon Tower, Ajman</p><p>📞 +971 50 153 8777</p></div>
+    <div class="footer-col"><h4>EXPLORE</h4><a href="#listings">Properties</a><a href="#about">About</a><a href="#team">Team</a></div>
+    <div class="footer-col"><h4>CONNECT</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="tel:+971501538777">Call Us</a></div>
+    <div class="footer-col footer-map"><div class="footer-map-label">📍 OUR OFFICE · AJMAN</div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3606.285191327787!2d55.43276431501469!3d25.313436483841166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5f3b2e9b9b9b%3A0x2b5b5b5b5b5b5b!2sHorizon%20Towers!5e0!3m2!1sen!2sae" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+  <div class="copyright">© 2025 SoftSolution ChepTech </div>
+</footer>
+
+<!-- ================= FIREBASE LOGIN / REGISTRATION ================= -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeAuth()">&times;</button>
+    <div class="auth-brand">
+      <div class="auth-mark">⬥</div>
+      <h2>Welcome</h2>
+      <p>Sign in or create your account</p>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="switchAuth('login')">LOGIN</button>
+      <button class="auth-tab" id="registerTab" onclick="switchAuth('register')">REGISTER</button>
+    </div>
+
+    <form class="auth-form active" id="loginForm" onsubmit="loginUser(event)">
+      <div class="auth-field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="auth-field"><label>Password</label><input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password" required></div>
+      <button class="auth-submit" id="loginSubmit" type="submit">LOGIN</button>
+      <div class="auth-message" id="loginMessage"></div>
+      <div class="auth-switch">Don't have an account? <a onclick="switchAuth('register')">Create one</a></div>
+    </form>
+
+    <form class="auth-form" id="registerForm" onsubmit="registerUser(event)">
+      <div class="auth-field"><label>Company Name</label><input id="registerName" type="text" placeholder="Your full name" autocomplete="name" required></div>
+      <div class="auth-field"><label>Cell / Mobile Number</label><input id="registerCell" type="tel" placeholder="+971 50 123 4567" autocomplete="tel" required></div>
+      <div class="auth-field"><label>Email</label><input id="registerEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="auth-field"><label>Password</label><input id="registerPassword" type="password" placeholder="Minimum 6 characters" autocomplete="new-password" minlength="6" required></div>
+      <div class="auth-field"><label>Confirm Password</label><input id="registerConfirm" type="password" placeholder="Repeat password" autocomplete="new-password" minlength="6" required></div>
+      <button class="auth-submit" id="registerSubmit" type="submit">CREATE ACCOUNT</button>
+      <div class="auth-message" id="registerMessage"></div>
+      <div class="auth-switch">Already registered? <a onclick="switchAuth('login')">Login</a></div>
+    </form>
+    <div class="auth-note">Your account uses Firebase Authentication. Name and cell number are saved to Firebase Firestore.</div>
+  </div>
+</div>
+
+<!-- GALLERY MODAL -->
+<div class="gallery-modal" id="galleryModal">
+  <div class="gallery-content">
+    <span class="gallery-close" onclick="closeGallery()">&times;</span>
+    <div class="gallery-nav gallery-prev" onclick="changeImage(-1)">❮</div>
+    <img class="gallery-image" id="galleryImage" src="" alt="Gallery">
+    <div class="gallery-nav gallery-next" onclick="changeImage(1)">❯</div>
+    <div class="gallery-counter" id="galleryCounter"></div>
+  </div>
+</div>
+
+<!-- ===== ADD PROPERTY MODAL ===== -->
+<div class="modal-overlay" id="addPropertyModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAddProperty()">&times;</button>
+    <h2>🏢 Add New Property</h2>
+    <form id="propertyForm" onsubmit="addProperty(event)">
+      
+      <!-- Property Name -->
+      <div class="form-group">
+        <label>Property Name *</label>
+        <input type="text" id="propName" placeholder="e.g. Palm Tower" required>
+      </div>
+
+      <!-- Location -->
+      <div class="form-group">
+        <label>Location *</label>
+        <input type="text" id="propLocation" placeholder="e.g. Al Majaz, Sharjah" required>
+      </div>
+
+      <!-- WhatsApp Number -->
+      <div class="form-group">
+        <label>WhatsApp Number *</label>
+        <div class="whatsapp-field">
+          <span class="country-code">+971</span>
+          <input type="text" id="propWhatsApp" placeholder="50 153 8777" required>
+        </div>
+        <div class="form-hint">Enter number without country code (e.g. 50 153 8777)</div>
+      </div>
+
+      <!-- MAIN IMAGE UPLOAD -->
+      <div class="form-group">
+        <label>Main Image *</label>
+        <div class="upload-area" id="mainUploadArea">
+          <input type="file" id="mainImageInput" accept="image/*" onchange="handleMainImageUpload(event)">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-text">Click or drag to upload main image</div>
+          <div class="file-name" id="mainFileName">No file selected</div>
+          <div class="upload-preview" id="mainPreview"></div>
+          <div class="upload-progress" id="mainProgress">
+            <div class="progress-bar" id="mainProgressBar"></div>
+          </div>
+          <div class="upload-status" id="mainStatus"></div>
+        </div>
+        <div class="form-hint">Upload 1 main image (JPG, PNG, WEBP) - Max 10MB</div>
+      </div>
+
+      <!-- GALLERY IMAGES UPLOAD (5 images) -->
+      <div class="form-group">
+        <label>Gallery Images (up to 5)</label>
+        <div class="gallery-upload-grid">
+          <div class="upload-area" id="galleryUpload1">
+            <input type="file" accept="image/*" onchange="handleGalleryUpload(event, 0)">
+            <div class="upload-icon">➕</div>
+            <div class="upload-text">Image 1</div>
+            <div class="file-name" id="galleryFileName0">-</div>
+            <div class="upload-preview" id="galleryPreview0"></div>
+          </div>
+          <div class="upload-area" id="galleryUpload2">
+            <input type="file" accept="image/*" onchange="handleGalleryUpload(event, 1)">
+            <div class="upload-icon">➕</div>
+            <div class="upload-text">Image 2</div>
+            <div class="file-name" id="galleryFileName1">-</div>
+            <div class="upload-preview" id="galleryPreview1"></div>
+          </div>
+          <div class="upload-area" id="galleryUpload3">
+            <input type="file" accept="image/*" onchange="handleGalleryUpload(event, 2)">
+            <div class="upload-icon">➕</div>
+            <div class="upload-text">Image 3</div>
+            <div class="file-name" id="galleryFileName2">-</div>
+            <div class="upload-preview" id="galleryPreview2"></div>
+          </div>
+          <div class="upload-area" id="galleryUpload4">
+            <input type="file" accept="image/*" onchange="handleGalleryUpload(event, 3)">
+            <div class="upload-icon">➕</div>
+            <div class="upload-text">Image 4</div>
+            <div class="file-name" id="galleryFileName3">-</div>
+            <div class="upload-preview" id="galleryPreview3"></div>
+          </div>
+          <div class="upload-area" id="galleryUpload5">
+            <input type="file" accept="image/*" onchange="handleGalleryUpload(event, 4)">
+            <div class="upload-icon">➕</div>
+            <div class="upload-text">Image 5</div>
+            <div class="file-name" id="galleryFileName4">-</div>
+            <div class="upload-preview" id="galleryPreview4"></div>
+          </div>
+        </div>
+        <div class="form-hint">Upload up to 5 gallery images (JPG, PNG, WEBP) - Max 5MB each</div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">✅ ADD PROPERTY</button>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK: Authentication + Firestore -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  // ============================================================
+  // FIREBASE CONFIGURATION
+  // Replace the values below with your Firebase Web App config.
+  // Firebase Console -> Project settings -> Your apps -> Web app
+  // ============================================================
+  const firebaseConfig = {
+    apiKey: 'AIzaSyALiXhO2BnR6n9bjNIgnjZag2c1kvEgUMo',
+    authDomain: 'world-property-inn.firebaseapp.com',
+    projectId: 'world-property-inn',
+    storageBucket: 'world-property-inn.firebasestorage.app',
+    messagingSenderId: '917063545410',
+    appId: '1:917063545410:web:06f2aa41da01f47cceb3db',
+    measurementId: 'G-6JD5BQBYXC'
+  };
+
+  let firebaseReady = false;
+  let firebaseAuth = null;
+  let firebaseDb = null;
+
+  try {
+    if (!firebase.apps.length && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('YOUR_') && firebaseConfig.projectId && !firebaseConfig.projectId.startsWith('YOUR_')) {
+      firebase.initializeApp(firebaseConfig);
+      firebaseAuth = firebase.auth();
+      firebaseDb = firebase.firestore();
+      firebaseReady = true;
+      firebaseAuth.onAuthStateChanged(updateAuthUI);
+    }
+  } catch (error) {
+    console.error('Firebase initialization error:', error);
+  }
+
+  function openAuth(mode='login') {
+    document.getElementById('authOverlay').classList.add('show');
+    switchAuth(mode);
+    document.body.style.overflow='hidden';
+  }
+  function closeAuth() {
+    document.getElementById('authOverlay').classList.remove('show');
+    document.body.style.overflow='auto';
+  }
+  function switchAuth(mode) {
+    const login = mode === 'login';
+    document.getElementById('loginForm').classList.toggle('active', login);
+    document.getElementById('registerForm').classList.toggle('active', !login);
+    document.getElementById('loginTab').classList.toggle('active', login);
+    document.getElementById('registerTab').classList.toggle('active', !login);
+    clearAuthMessages();
+  }
+  function clearAuthMessages() {
+    document.getElementById('loginMessage').textContent='';
+    document.getElementById('registerMessage').textContent='';
+  }
+  function authMessage(id, text, ok=false) {
+    const el=document.getElementById(id); el.textContent=text; el.style.color=ok?'#73c991':'#e9bc6c';
+  }
+  function firebaseErrorMessage(error) {
+    const code=error && error.code ? error.code : '';
+    const messages={
+      'auth/invalid-email':'Please enter a valid email address.',
+      'auth/user-not-found':'No account was found with this email.',
+      'auth/wrong-password':'Incorrect email or password.',
+      'auth/invalid-credential':'Incorrect email or password.',
+      'auth/email-already-in-use':'This email is already registered.',
+      'auth/weak-password':'Password should be at least 6 characters.',
+      'auth/too-many-requests':'Too many attempts. Please try again later.'
+    };
+    return messages[code] || (error.message || 'Authentication failed.');
+  }
+  async function loginUser(event) {
+    event.preventDefault();
+    if (!firebaseReady) { authMessage('loginMessage','Please connect your Firebase project first.'); return; }
+    const btn=document.getElementById('loginSubmit'); btn.disabled=true; btn.textContent='SIGNING IN...';
+    try {
+      const email=document.getElementById('loginEmail').value.trim();
+      const password=document.getElementById('loginPassword').value;
+      await firebaseAuth.signInWithEmailAndPassword(email,password);
+      authMessage('loginMessage','Login successful.',true);
+      setTimeout(closeAuth,400);
+    } catch(error) { authMessage('loginMessage',firebaseErrorMessage(error)); }
+    finally { btn.disabled=false; btn.textContent='LOGIN'; }
+  }
+  async function registerUser(event) {
+    event.preventDefault();
+    if (!firebaseReady) { authMessage('registerMessage','Please connect your Firebase project first.'); return; }
+    const name=document.getElementById('registerName').value.trim();
+    const cell=document.getElementById('registerCell').value.trim();
+    const email=document.getElementById('registerEmail').value.trim();
+    const password=document.getElementById('registerPassword').value;
+    const confirm=document.getElementById('registerConfirm').value;
+    if (password !== confirm) { authMessage('registerMessage','Passwords do not match.'); return; }
+    const btn=document.getElementById('registerSubmit'); btn.disabled=true; btn.textContent='CREATING...';
+    try {
+      const cred=await firebaseAuth.createUserWithEmailAndPassword(email,password);
+      await cred.user.updateProfile({displayName:name});
+      await firebaseDb.collection('users').doc(cred.user.uid).set({
+        uid:cred.user.uid,
+        name:name,
+        cell:cell,
+        email:email,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+      // Registration is complete, but require the user to LOGIN explicitly
+      // before the Add Property button becomes available.
+      await firebaseAuth.signOut();
+      authMessage('registerMessage','Registration successful. Please login with your email and password.',true);
+      document.getElementById('registerForm').reset();
+      setTimeout(() => switchAuth('login'),1200);
+    } catch(error) { authMessage('registerMessage',firebaseErrorMessage(error)); }
+    finally { btn.disabled=false; btn.textContent='CREATE ACCOUNT'; }
+  }
+  async function logoutUser() {
+    if (!firebaseReady) return;
+    try { await firebaseAuth.signOut(); showToast('✅ Logged out successfully'); }
+    catch(error) { showToast('❌ Logout failed'); }
+  }
+  function updateAuthUI(user) {
+    const loginBtn=document.getElementById('loginBtn');
+    const userBox=document.getElementById('authUserBox');
+    const email=document.getElementById('authUserEmail');
+    const addBtn=document.getElementById('addPropertyBtn');
+    if (user) {
+      loginBtn.style.display='none';
+      userBox.classList.add('show');
+      email.textContent=user.email || user.displayName || 'Account';
+      // Only authenticated users can see/use Add Property.
+      if (addBtn) addBtn.style.display='inline-flex';
+    } else {
+      loginBtn.style.display='inline-block';
+      userBox.classList.remove('show');
+      email.textContent='';
+      if (addBtn) addBtn.style.display='none';
+    }
+  }
+  document.getElementById('authOverlay').addEventListener('click',function(e){ if(e.target===this) closeAuth(); });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  // ============================================================
+  // IMAGEBB API CONFIGURATION
+  // ============================================================
+  // You need to get your own API key from https://api.imgbb.com/
+  // Replace this with your actual API key
+  const IMAGEBB_API_KEY = '67ea95b07896240d5395f135ddf2229c';
+  
+  // ============================================================
+  // STATE
+  // ============================================================
+  let mainImageUrl = '';
+  let galleryImageUrls = ['', '', '', '', ''];
+  let properties = [];
+  let isUploading = false;
+
+  // ============================================================
+  // DEFAULT PROPERTIES
+  // ============================================================
+  const defaultProperties = [
+    {
+      name: "Horizon Tower",
+      location: "Al Rashidiya 1, Ajman",
+      whatsapp: "971543612414",
+      image: "https://i.ibb.co/7d56JBqz/G1-J.jpg",
+      gallery: [
+        "https://i.ibb.co/RT2X24qv/G1-A.jpg",
+        "https://i.ibb.co/tpWB17rD/G1-AA.jpg",
+        "https://i.ibb.co/yF9Ps42V/G1-AB.jpg"
+      ]
+    },
+    {
+      name: "Gulfa Towers",
+      location: "Sheikh Khalifa Bin Zayed St, Ajman",
+      whatsapp: "971543612414",
+      image: "https://i.ibb.co/Z66xggh3/GD-K.jpg",
+      gallery: [
+        "https://i.ibb.co/N6qVdyQT/GD-A.jpg",
+        "https://i.ibb.co/mrfSzcKM/GD-B.jpg",
+        "https://i.ibb.co/yn8qd5NY/GD-C.jpg"
+      ]
+    },
+    {
+      name: "City Tower",
+      location: "3 Al Nuaimia, Ajman",
+      whatsapp: "971543612414",
+      image: "https://i.ibb.co/tP8856nn/G10-FKJ.jpg",
+      gallery: [
+        "https://i.ibb.co/0pXV7hpk/G10-FJJ.jpg",
+        "https://i.ibb.co/cpwMYx3/G10-FJK.jpg",
+        "https://i.ibb.co/7d8Tf4JB/G10-FJL.jpg"
+      ]
+    }
+  ];
+
+  // ============================================================
+  // IMAGE UPLOAD FUNCTIONS
+  // ============================================================
+  async function uploadToImageBB(file) {
+    const formData = new FormData();
+    formData.append('key', IMAGEBB_API_KEY);
+    formData.append('image', file);
+
+    try {
+      const response = await fetch('https://api.imgbb.com/1/upload', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await response.json();
+      if (data.success) {
+        return data.data.url;
+      } else {
+        throw new Error(data.error?.message || 'Upload failed');
+      }
+    } catch (error) {
+      console.error('Upload error:', error);
+      throw error;
+    }
+  }
+
+  // ============================================================
+  // MAIN IMAGE UPLOAD
+  // ============================================================
+  async function handleMainImageUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const preview = document.getElementById('mainPreview');
+    const fileName = document.getElementById('mainFileName');
+    const progress = document.getElementById('mainProgress');
+    const bar = document.getElementById('mainProgressBar');
+    const status = document.getElementById('mainStatus');
+
+    // Show preview
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      preview.innerHTML = `<img src="${e.target.result}" alt="Main image">`;
+    };
+    reader.readAsDataURL(file);
+    fileName.textContent = file.name;
+
+    // Upload
+    progress.classList.add('active');
+    status.textContent = 'Uploading to ImageBB...';
+    bar.style.width = '50%';
+
+    try {
+      const url = await uploadToImageBB(file);
+      mainImageUrl = url;
+      bar.style.width = '100%';
+      status.textContent = '✅ Uploaded successfully!';
+      status.style.color = '#4caf50';
+      showToast('✅ Main image uploaded successfully!');
+    } catch (error) {
+      bar.style.width = '0%';
+      status.textContent = '❌ Upload failed: ' + error.message;
+      status.style.color = '#e74c3c';
+      showToast('❌ Upload failed: ' + error.message);
+    }
+
+    setTimeout(() => {
+      progress.classList.remove('active');
+      bar.style.width = '0%';
+      status.textContent = '';
+    }, 3000);
+  }
+
+  // ============================================================
+  // GALLERY IMAGE UPLOAD
+  // ============================================================
+  async function handleGalleryUpload(event, index) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const preview = document.getElementById(`galleryPreview${index}`);
+    const fileName = document.getElementById(`galleryFileName${index}`);
+
+    // Show preview
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      preview.innerHTML = `<img src="${e.target.result}" alt="Gallery ${index+1}">`;
+    };
+    reader.readAsDataURL(file);
+    fileName.textContent = file.name;
+
+    try {
+      const url = await uploadToImageBB(file);
+      galleryImageUrls[index] = url;
+      fileName.textContent = '✅ ' + file.name;
+      showToast(`✅ Gallery image ${index+1} uploaded!`);
+    } catch (error) {
+      fileName.textContent = '❌ Upload failed';
+      showToast(`❌ Gallery image ${index+1} failed: ${error.message}`);
+    }
+  }
+
+  // ============================================================
+  // PROPERTY MANAGEMENT
+  // ============================================================
+  async function loadProperties() {
+    if (firebaseReady && firebaseDb) {
+      try {
+        const snap = await firebaseDb.collection('properties').get();
+        const cloudProperties = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        properties = cloudProperties.length ? cloudProperties : [...defaultProperties];
+        renderProperties();
+        return;
+      } catch (e) { console.error('Firestore property load error:', e); }
+    }
+    const saved = localStorage.getItem('alfarooq_properties');
+    if (saved) {
+      try { properties = JSON.parse(saved); } catch(e) { properties = [...defaultProperties]; }
+    } else { properties = [...defaultProperties]; }
+    renderProperties();
+  }
+
+  function savePropertiesLocal() {
+    localStorage.setItem('alfarooq_properties', JSON.stringify(properties));
+  }
+
+  function renderProperties() {
+    const grid = document.getElementById('propertyGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    properties.forEach((prop, index) => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      const galleryImages = prop.gallery && prop.gallery.length > 0 ? prop.gallery : [prop.image];
+      const galleryStr = galleryImages.map(img => `'${img}'`).join(',');
+      const whatsappNumber = prop.whatsapp || '971543612414';
+      card.innerHTML = `
+        <a class="whatsapp-overlay" href="https://wa.me/${whatsappNumber}?text=Hello%2C%20interested%20in%20${encodeURIComponent(prop.name)}" target="_blank">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.33 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01z"/><path d="M16.8 13.8c-.26-.13-1.53-.75-1.77-.84-.24-.09-.41-.13-.58.13-.17.26-.67.84-.82 1.01-.15.17-.3.19-.56.06-.26-.13-1.11-.41-2.11-1.3-.78-.7-1.31-1.56-1.46-1.82-.15-.26-.02-.4.11-.53.11-.11.26-.3.39-.45.13-.15.17-.26.26-.43.09-.17.04-.32-.02-.45-.06-.13-.58-1.4-.8-1.92-.21-.51-.42-.44-.58-.45h-.5c-.17 0-.45.06-.68.32-.23.26-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.73.6.24 1.07.38 1.44.49.6.18 1.15.15 1.58.09.48-.06 1.53-.62 1.75-1.22.22-.6.22-1.11.15-1.22-.07-.1-.24-.15-.5-.27z"/></svg> WA
+        </a>
+        <img class="card-img" src="${prop.image}" alt="${prop.name}" onerror="this.src='https://picsum.photos/seed/${index}/400/300'">
+        <div class="card-content">
+          <h3>${prop.name}</h3>
+          <div class="address">${prop.location}</div>
+          <button class="view-btn" onclick="openGallery([${galleryStr}])">▷ view gallery</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // ============================================================
+  // ADD PROPERTY MODAL
+  // ============================================================
+  function openAddProperty() {
+    // Security/UI guard: Add Property is available only after successful login.
+    if (!firebaseReady || !firebaseAuth || !firebaseAuth.currentUser) {
+      openAuth('login');
+      authMessage('loginMessage','Please login first to add a property.');
+      return;
+    }
+    document.getElementById('addPropertyModal').classList.add('show');
+    document.getElementById('propertyForm').reset();
+    mainImageUrl = '';
+    galleryImageUrls = ['', '', '', '', ''];
+    document.getElementById('mainPreview').innerHTML = '';
+    document.getElementById('mainFileName').textContent = 'No file selected';
+    document.getElementById('mainStatus').textContent = '';
+    document.getElementById('mainProgress').classList.remove('active');
+    for (let i = 0; i < 5; i++) {
+      document.getElementById(`galleryPreview${i}`).innerHTML = '';
+      document.getElementById(`galleryFileName${i}`).textContent = '-';
+    }
+    document.getElementById('submitBtn').disabled = false;
+  }
+
+  function closeAddProperty() {
+    document.getElementById('addPropertyModal').classList.remove('show');
+  }
+
+  async function addProperty(event) {
+    event.preventDefault();
+    if (!firebaseReady || !firebaseAuth || !firebaseAuth.currentUser) {
+      closeAddProperty();
+      openAuth('login');
+      authMessage('loginMessage','Please login first to add a property.');
+      return;
+    }
+    
+    const name = document.getElementById('propName').value.trim();
+    const location = document.getElementById('propLocation').value.trim();
+    const whatsapp = document.getElementById('propWhatsApp').value.trim();
+
+    if (!name || !location || !whatsapp) {
+      showToast('⚠️ Please fill in all required fields');
+      return;
+    }
+
+    if (!mainImageUrl) {
+      showToast('⚠️ Please upload a main image');
+      return;
+    }
+
+    const gallery = galleryImageUrls.filter(url => url !== '');
+
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ Adding Property...';
+
+    const propertyData = {
+      name, location, whatsapp, image: mainImageUrl, gallery,
+      createdBy: firebaseAuth.currentUser.uid,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+
+    try {
+      const docRef = await firebaseDb.collection('properties').add(propertyData);
+      properties.unshift({ id: docRef.id, name, location, whatsapp, image: mainImageUrl, gallery });
+      showToast(`✅ Property "${name}" saved to Firebase!`);
+    } catch (error) {
+      console.error('Firestore property save error:', error);
+      properties.unshift({ name, location, whatsapp, image: mainImageUrl, gallery });
+      savePropertiesLocal();
+      showToast('⚠️ Firebase save failed; property kept locally.');
+    }
+
+    renderProperties();
+    closeAddProperty();
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = '✅ ADD PROPERTY';
+    
+    showToast(`✅ Property "${name}" added successfully!`);
+  }
+
+  // ============================================================
+  // GALLERY FUNCTIONS
+  // ============================================================
+  let currentImages = [];
+  let currentIndex = 0;
+
+  function openGallery(images) {
+    if (!images || images.length === 0) {
+      showToast('⚠️ No images available');
+      return;
+    }
+    currentImages = images;
+    currentIndex = 0;
+    updateGalleryImage();
+    document.getElementById('galleryModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeGallery() {
+    document.getElementById('galleryModal').classList.remove('show');
+    document.body.style.overflow = 'auto';
+  }
+
+  function changeImage(direction) {
+    currentIndex += direction;
+    if (currentIndex < 0) currentIndex = currentImages.length - 1;
+    if (currentIndex >= currentImages.length) currentIndex = 0;
+    updateGalleryImage();
+  }
+
+  function updateGalleryImage() {
+    const img = document.getElementById('galleryImage');
+    img.src = currentImages[currentIndex];
+    document.getElementById('galleryCounter').textContent = `${currentIndex + 1} / ${currentImages.length}`;
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowLeft' && document.getElementById('galleryModal').classList.contains('show')) changeImage(-1);
+    if (e.key === 'ArrowRight' && document.getElementById('galleryModal').classList.contains('show')) changeImage(1);
+  });
+
+  // ============================================================
+  // TOAST NOTIFICATION
+  // ============================================================
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.style.display = 'block';
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => {
+      toast.style.display = 'none';
+    }, 4000);
+  }
+
+  // ============================================================
+  // QR CODE GENERATION
+  // ============================================================
+  function generateQRCodes() {
+    if (document.getElementById('whatsappQr')) {
+      try {
+        new QRCode(document.getElementById('whatsappQr'), {
+          text: 'https://wa.me/971501538777?text=Hello%2C%20interested%20in%20your%20properties',
+          width: 82,
+          height: 82,
+          colorDark: '#c8a453',
+          colorLight: '#1f1b15'
+        });
+        new QRCode(document.getElementById('locationQr'), {
+          text: 'https://www.google.com/maps/search/?api=1&query=Horizon+Tower+Ajman',
+          width: 82,
+          height: 82,
+          colorDark: '#c8a453',
+          colorLight: '#1f1b15'
+        });
+        var vCard = 'BEGIN:VCARD\nVERSION:3.0\nFN:Al Farooq Real Estate\nTEL:+971501538777\nEMAIL:info@alfarooqestate.ae\nEND:VCARD';
+        new QRCode(document.getElementById('contactQr'), {
+          text: vCard,
+          width: 82,
+          height: 82,
+          colorDark: '#c8a453',
+          colorLight: '#1f1b15'
+        });
+      } catch(e) {
+        console.log('QR Code error:', e);
+      }
+    }
+  }
+
+  // ============================================================
+  // CLOSE MODAL ON OUTSIDE CLICK
+  // ============================================================
+  document.getElementById('addPropertyModal').addEventListener('click', function(e) {
+    if (e.target === this) closeAddProperty();
+  });
+
+  // ============================================================
+  // DRAG AND DROP SUPPORT FOR UPLOAD AREAS
+  // ============================================================
+  document.querySelectorAll('.upload-area').forEach(area => {
+    area.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      area.style.borderColor = '#e9bd6a';
+      area.style.background = '#1a1712';
+    });
+    area.addEventListener('dragleave', () => {
+      area.style.borderColor = '#b7904b';
+      area.style.background = '#0f0e0a';
+    });
+    area.addEventListener('drop', (e) => {
+      e.preventDefault();
+      area.style.borderColor = '#b7904b';
+      area.style.background = '#0f0e0a';
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        const input = area.querySelector('input[type="file"]');
+        if (input) {
+          input.files = files;
+          input.dispatchEvent(new Event('change'));
+        }
+      }
+    });
+  });
+
+  // ============================================================
+  // INIT
+  // ============================================================
+  document.addEventListener('DOMContentLoaded', async function() {
+    await loadProperties();
+    generateQRCodes();
+  });
+</script>
+</body>
+</html>
